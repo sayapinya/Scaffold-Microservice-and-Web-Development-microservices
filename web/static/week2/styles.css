@@ -1,0 +1,48 @@
+.interest-form {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.interest-form .field {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.interest-form button {
+  min-height: 2.75rem;
+}
+
+
+/* แสดงสินค้า 2 คอลัมน์บนจอกว้าง */
+#catalog {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* หัวข้อและฟอร์มใช้พื้นที่เต็ม 2 คอลัมน์ */
+#catalog > h2,
+#catalog > form {
+  grid-column: 1 / -1;
+}
+
+/* แสดงกรอบเมื่อใช้คีย์บอร์ด Tab */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* จอแคบแสดงสินค้า 1 คอลัมน์ */
+@media (max-width: 600px) {
+  #catalog {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
