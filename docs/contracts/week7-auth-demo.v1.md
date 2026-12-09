@@ -8,8 +8,8 @@ Endpoint: GET /api/v1/week7/demo/products
 | --- | --- | --- | --- | --- |
 | ไม่มี cookie | ไม่มี | 401 | `{"error":{"code":"UNAUTHENTICATED"}}` | รายการสินค้าและข้อมูล admin audit |
 | unknown | ไม่มี | 401 | `{"error":{"code":"UNAUTHENTICATED"}}` | รายการสินค้าและข้อมูล admin audit |
-| week7-test-buyer | buyer-01 / buyer | 200 | `{"data":[{"id":"prod-201","code":"ADP-USB-C-01","name":"USB-C Adapter"},{"id":"prod-202","code":"KBD-WL-02","name":"Wireless Keyboard"}]}` | ข้อมูล admin audit |
-| week7-test-admin | admin-01 / admin | 200 | `{"data":[{"id":"prod-201","code":"ADP-USB-C-01","name":"USB-C Adapter"},{"id":"prod-202","code":"KBD-WL-02","name":"Wireless Keyboard"}]}` | ข้อมูล admin audit จาก endpoint นี้ |
+| week7-test-buyer | buyer-01 / buyer | 200 | `{"data":[{"id":"res-201","code":"ADP-USB-C-01","name":"USB-C Adapter"},{"id":"res-202","code":"KBD-WL-02","name":"Wireless Keyboard"}]}` | ข้อมูล admin audit |
+| week7-test-admin | admin-01 / admin | 200 | `{"data":[{"id":"res-201","code":"ADP-USB-C-01","name":"USB-C Adapter"},{"id":"res-202","code":"KBD-WL-02","name":"Wireless Keyboard"}]}` | ข้อมูล admin audit จาก endpoint นี้ |
 
 Endpoint: GET /api/v1/week7/demo/admin/audit
 
