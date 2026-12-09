@@ -1,6 +1,9 @@
 import { Elysia, t } from "elysia";
+import { authDemoRoutes } from './auth';
 
-export const app = new Elysia().get(
+export const app = new Elysia()
+.use(authDemoRoutes)
+.get(
   "/health",
   () => ({ status: "ok" as const }),
   {
