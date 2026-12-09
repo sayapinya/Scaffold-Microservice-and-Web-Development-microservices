@@ -1,6 +1,5 @@
-# Week 7 Authentication Demo Contract
-
 # Week 7 Authentication Plan
+
 สถานะ: PROPOSED — local teaching fixture only
 ฺ
 | Endpoint | Cookie / session | ผู้ใช้ / role | Status ที่คาด | Response body ที่คาด | ข้อมูลที่ห้ามคืน | เหตุผล |
