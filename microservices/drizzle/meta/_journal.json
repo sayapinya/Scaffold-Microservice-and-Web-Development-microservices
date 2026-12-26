@@ -15,6 +15,13 @@
       "when": 1796267966135,
       "tag": "0001_icy_northstar",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798313093857,
+      "tag": "0002_loving_zombie",
+      "breakpoints": true
     }
   ]
 }
