@@ -12,6 +12,6 @@
     "moduleResolution": "bundler",
     "verbatimModuleSyntax": true
   },
-  "include": ["src", "test", "e2e", "*"],
+  "include": ["src", "test", "e2e", "*", "src/lib/week4"],
   "exclude": ["src/service-worker", "node_modules", ".svelte-kit", "build", "test-results", "playwright-report"]
 }
