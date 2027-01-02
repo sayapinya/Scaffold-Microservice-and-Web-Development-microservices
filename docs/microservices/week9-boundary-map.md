@@ -29,7 +29,7 @@
 ## Acceptance cases (สำหรับตรวจใน Action ถัดไป)
 | กรณีที่ตรวจ | ผลที่คาด | ผลจริง | สถานะ |
 | :--- | :--- | :--- | :--- |
-| ฐานข้อมูล | Catalog และ Order ใช้คนละไฟล์ (`catalog.sqlite` และ `orders.sqlite`) | | |
-| Port | Catalog ใช้ `3101` และ Order ใช้ `3102` | | |
-| Health check | `GET /health` ของทั้งสอง Service ตอบ HTTP `200` และเปิดฐานข้อมูลตัวเองได้ (`SELECT 1`) | | |
-| ขอบเขตข้อมูล | ไม่เปิดฐานข้อมูล หรือ import `schema`/`client` ข้าม Service โดยตรง | | |
+| ฐานข้อมูล | Catalog และ Order ใช้คนละไฟล์ (`catalog.sqlite` และ `orders.sqlite`) | Catalog ใช้ `services/catalog/data/catalog.sqlite` และ Order ใช้ `services/orders/data/orders.sqlite` แยกไฟล์กัน | ผ่าน |
+| Port | Catalog ใช้ `3101` และ Order ใช้ `3102` | เปิดรันได้ทั้งสองพอร์ตจริง (`http://localhost:3101` และ `http://localhost:3102`) | ผ่าน |
+| Health check | `GET /health` ของทั้งสอง Service ตอบ HTTP `200` และเปิดฐานข้อมูลตัวเองได้ (`SELECT 1`) | ทั้งคู่ตอบ `HTTP/1.1 200 OK` พร้อม `"status":"ok"` และ `"dbReady":true` | ผ่าน |
+| ขอบเขตข้อมูล | ไม่เปิดฐานข้อมูล หรือ import `schema`/`client` ข้าม Service โดยตรง | แต่ละ Service import เฉพาะ `../config`, `./db/client`, `./db/schema` และเชื่อมต่อฐานข้อมูลของตนเองเท่านั้น | ผ่าน |
