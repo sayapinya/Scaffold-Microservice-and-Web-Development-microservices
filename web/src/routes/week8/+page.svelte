@@ -1,16 +1,9 @@
 <script lang="ts">
 	import { mockCatalog } from "#lib/week8/mockCatalog.ts";
-
-	type OrderSummary = {
-		orderId: string;
-		orderStatus: string;
-		productId: string;
-		productName: string;
-		unit: string;
-		unitPrice: number;
-		quantity: number;
-		totalPrice: number;
-	};
+	import {
+		createWeek8Order,
+		type OrderSummary,
+	} from "#lib/api/week9OrdersClient.ts";
 
 	let productId = $state(mockCatalog[0]?.productId ?? "");
 	let quantityInput = $state<string | number>("1");
@@ -49,38 +42,16 @@
 
 		status = "submitting";
 
-		try {
-			const response = await globalThis.fetch("/api/week8/orders", {
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({ productId, quantity }),
-			});
+		const result = await createWeek8Order({ productId, quantity });
 
-			if (response.status === 201) {
-				const data: OrderSummary = await response.json();
-				orderSummary = data;
-				status = "success";
-				return;
-			}
-
-			if (response.status === 422) {
-				const data = await response.json().catch(() => null);
-				errorMessage =
-					typeof data?.error === "string"
-						? data.error
-						: (data?.error?.message ??
-							"กรุณาตรวจสอบสินค้าและจำนวนอีกครั้ง");
-				status = "error";
-				return;
-			}
-
-			errorMessage = "เกิดข้อผิดพลาดจากระบบ กรุณาลองใหม่อีกครั้ง";
-			status = "error";
-		} catch {
-			errorMessage =
-				"ไม่สามารถเชื่อมต่อได้ กรุณาตรวจสอบการเชื่อมต่อแล้วลองใหม่";
-			status = "error";
+		if (result.ok) {
+			orderSummary = result.data;
+			status = "success";
+			return;
 		}
+
+		errorMessage = result.message;
+		status = "error";
 	}
 </script>
 
